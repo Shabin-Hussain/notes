@@ -1,0 +1,6 @@
+1. Introduction to MongoDB
+MongoDB is a NoSQL database used to store and manage data.
+- It stores data in document format.
+- It uses BSON (Binary JSON).
+- It does not store data in traditional rows and columns like MySQL.
+- It is commonly used with Node.js and Express.js in MERN stack applications.
