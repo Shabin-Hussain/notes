@@ -4,3 +4,865 @@ MongoDB is a NoSQL database used to store and manage data.
 - It uses BSON (Binary JSON).
 - It does not store data in traditional rows and columns like MySQL.
 - It is commonly used with Node.js and Express.js in MERN stack applications.
+
+
+MongoDB – Detailed Notes (Beginner to Advanced)
+These notes cover MongoDB from the basics to advanced concepts, with simple explanations, syntax, and examples. They are useful for learning MongoDB as part of MERN Stack Development and for technical interviews.
+1. Introduction to MongoDB
+What is MongoDB?
+MongoDB is a NoSQL, document-oriented database used to store and manage data.
+
+Unlike traditional SQL databases, MongoDB stores data in a flexible JSON-like format called BSON.
+
+Example: Suppose we want to store student details.
+
+In a SQL database, data is stored in rows and columns.
+ID	Name	Age
+1	Rahul	22
+2	Arjun	24
+In MongoDB, data is stored as documents:
+{
+    _id: 1,
+    name: "Rahul",
+    age: 22
+}
+{
+    _id: 2,
+    name: "Arjun",
+    age: 24
+}
+Features of MongoDB
+1. NoSQL Database: Does not use traditional relational tables.
+2. Document-oriented: Stores data in BSON documents.
+3. Flexible Schema: Documents in the same collection can have different fields.
+4. Scalable: Supports horizontal scaling using sharding.
+5. High Performance: Supports indexing for faster queries.
+6. Replication: Maintains copies of data using replica sets.
+7. Aggregation: Supports complex data processing and analysis.
+SQL vs NoSQL
+SQL	MongoDB
+Relational database	NoSQL database
+Tables	Collections
+Rows	Documents
+Columns	Fields
+Fixed schema (typically)	Flexible schema
+SQL queries	MongoDB query language
+Joins	$lookup
+MySQL, PostgreSQL	MongoDB
+2. MongoDB Terminologies
+Understand these important terms first.
+MongoDB structure
+Database
+A container that holds collectionsCollection
+A group of related documentsDocument
+One individual recordname: "Rahul"
+
+age: 22
+
+place: "Kochi"
+- Database: Stores multiple collections.
+- Collection: Stores related documents.
+- Document: Stores individual records.
+- Field: A key-value pair inside a document.
+- BSON: Binary JSON format used internally by MongoDB.
+- _id: Unique identifier for every document.
+Example:
+{
+    _id: ObjectId("674a12345678901234567890"),
+    name: "Rahul",
+    age: 22,
+    course: "MERN"
+}
+Here:
+- _id, name, age, course = Fields.
+- "Rahul", 22, "MERN" = Values.
+- Entire object = Document.
+3. BSON (Binary JSON)
+BSON stands for Binary JavaScript Object Notation.
+
+MongoDB uses BSON to store documents internally.
+
+BSON supports different data types.
+Data type	Example
+String	"Rahul"
+Number	25
+Boolean	true
+Array	[10, 20, 30]
+Object	{city: "Kochi"}
+ObjectId	ObjectId()
+Date	new Date()
+Null	null
+Example:
+{
+    name: "Rahul",
+    age: 25,
+    isActive: true,
+    skills: ["HTML", "CSS", "JavaScript"],
+    address: {
+        city: "Kochi",
+        state: "Kerala"
+    },
+    joinedDate: new Date()
+}
+4. MongoDB Installation and Setup
+There are two common ways to use MongoDB.
+
+1. MongoDB Community Server
+- Install MongoDB on your local computer.
+- Run MongoDB locally.
+- Connect using MongoDB Shell or Compass.
+2. MongoDB Atlas
+- Cloud-based MongoDB service.
+- No need to install a database server locally.
+- Create a cluster and connect using a connection string.
+Useful tools:
+- MongoDB Atlas – Cloud database.
+- MongoDB Compass – Graphical user interface.
+- MongoDB Shell (mongosh) – Command-line interface.
+- MongoDB Node.js Driver – Connect Node.js applications to MongoDB.
+5. MongoDB Database Commands
+These commands are executed in MongoDB Shell (mongosh).
+Show all databases
+show dbs
+Create or switch database
+use studentDB
+Note: MongoDB creates the database physically after data is stored in it.
+Check current database
+db
+Delete current database
+db.dropDatabase()
+Show collections
+show collections
+Create collection
+db.createCollection("students")
+Delete collection
+db.students.drop()
+6. CRUD Operations
+CRUD stands for:
+C
+Create
+
+Insert data
+R
+Read
+
+Retrieve data
+U
+Update
+
+Modify data
+D
+Delete
+
+Remove data
+Let's understand each operation.
+6.1 Create – Insert Documents
+insertOne()
+Inserts one document.
+db.students.insertOne({
+    name: "Rahul",
+    age: 22,
+    course: "MERN"
+})
+insertMany()
+Inserts multiple documents.
+db.students.insertMany([
+    {
+        name: "Rahul",
+        age: 22,
+        course: "MERN"
+    },
+    {
+        name: "Arjun",
+        age: 24,
+        course: "Python"
+    },
+    {
+        name: "Anu",
+        age: 21,
+        course: "Java"
+    }
+])
+6.2 Read – Retrieve Documents
+find()
+Retrieves all documents.
+db.students.find()
+findOne()
+Retrieves the first matching document.
+db.students.findOne({
+    name: "Rahul"
+})
+Pretty format
+db.students.find().pretty()
+Find with condition
+db.students.find({
+    age: 22
+})
+Find students whose age is greater than 22
+db.students.find({
+    age: { $gt: 22 }
+})
+Find students whose age is less than 22
+db.students.find({
+    age: { $lt: 22 }
+})
+Find students whose age is greater than or equal to 22
+db.students.find({
+    age: { $gte: 22 }
+})
+Find students whose age is less than or equal to 22
+db.students.find({
+    age: { $lte: 22 }
+})
+Find students whose age is not equal to 22
+db.students.find({
+    age: { $ne: 22 }
+})
+6.3 Update – Modify Documents
+updateOne()
+Updates the first matching document.
+db.students.updateOne(
+    { name: "Rahul" },
+    { $set: { age: 23 } }
+)
+Explanation:
+- First object = Condition.
+- $set = Updates the specified field.
+- age: 23 = New value.
+updateMany()
+Updates all matching documents.
+db.students.updateMany(
+    { course: "MERN" },
+    { $set: { status: "Completed" } }
+)
+Replace a field value
+db.students.updateOne(
+    { name: "Rahul" },
+    { $set: { course: "React" } }
+)
+Increment a value
+db.students.updateOne(
+    { name: "Rahul" },
+    { $inc: { age: 1 } }
+)
+$inc increases or decreases a numeric value.
+{ $inc: { age: -1 } }
+Remove a field
+db.students.updateOne(
+    { name: "Rahul" },
+    { $unset: { course: "" } }
+)
+6.4 Delete – Remove Documents
+deleteOne()
+Deletes the first matching document.
+db.students.deleteOne({
+    name: "Rahul"
+})
+deleteMany()
+Deletes all matching documents.
+db.students.deleteMany({
+    age: { $lt: 20 }
+})
+Delete all documents
+db.students.deleteMany({})
+Important: deleteMany({}) removes all documents from the collection, but the collection itself remains.
+7. MongoDB Query Operators
+Query operators help us retrieve documents based on conditions.
+Comparison Operators
+Operator	Meaning
+$eq	Equal to
+$ne	Not equal to
+$gt	Greater than
+$gte	Greater than or equal
+$lt	Less than
+$lte	Less than or equal
+$in	Matches any value in an array
+$nin	Does not match any value in an array
+Example:
+db.students.find({
+    age: { $gt: 20 }
+})
+Find students whose course is either MERN or Java:
+db.students.find({
+    course: {
+        $in: ["MERN", "Java"]
+    }
+})
+Logical Operators
+Operator	Meaning
+$and	Both conditions must be true
+$or	At least one condition must be true
+$not	Negates a condition
+$nor	None of the conditions should be true
+$and
+db.students.find({
+    $and: [
+        { age: { $gt: 20 } },
+        { course: "MERN" }
+    ]
+})
+Both conditions must match.
+$or
+db.students.find({
+    $or: [
+        { age: 22 },
+        { course: "Java" }
+    ]
+})
+Either condition can match.
+$not
+db.students.find({
+    age: { $not: { $gt: 22 } }
+})
+$nor
+db.students.find({
+    $nor: [
+        { age: 22 },
+        { course: "Java" }
+    ]
+})
+Returns documents matching neither condition.
+8. Projection in MongoDB
+Projection means selecting only the required fields from a document.
+
+Example:
+db.students.find(
+    {},
+    {
+        name: 1,
+        age: 1
+    }
+)
+Output:
+{
+    _id: ObjectId("..."),
+    name: "Rahul",
+    age: 22
+}
+- 1 = Include field.
+- 0 = Exclude field.
+To exclude _id:
+db.students.find(
+    {},
+    {
+        name: 1,
+        age: 1,
+        _id: 0
+    }
+)
+Important: Generally, you cannot mix inclusion and exclusion in the same projection, except for _id.
+9. Sorting, Limit and Skip
+These are commonly used when displaying data in applications.
+sort()
+Sorts documents.
+db.students.find().sort({
+    age: 1
+})
+- 1 = Ascending order.
+- -1 = Descending order.
+Example:
+db.students.find().sort({
+    age: -1
+})
+Displays students from highest age to lowest age.
+limit()
+Limits the number of documents returned.
+db.students.find().limit(3)
+Returns only 3 documents.
+skip()
+Skips a specified number of documents.
+db.students.find().skip(2)
+Skips the first 2 documents.
+Pagination Example
+Suppose we want to display 5 students per page.
+const page = 2;
+const limit = 5;
+
+db.students.find()
+    .skip((page - 1) * limit)
+    .limit(limit);
+Explanation:
+- Page 1: Skip 0.
+- Page 2: Skip 5.
+- Page 3: Skip 10.
+10. Array Operators
+MongoDB supports arrays inside documents.
+
+Example:
+{
+    name: "Rahul",
+    skills: ["HTML", "CSS", "JavaScript", "React"]
+}
+$all
+Find documents containing all specified array values.
+db.students.find({
+    skills: {
+        $all: ["HTML", "React"]
+    }
+})
+$in
+Find documents containing at least one matching value.
+db.students.find({
+    skills: {
+        $in: ["React", "Angular"]
+    }
+})
+$size
+Find arrays with a specific number of elements.
+db.students.find({
+    skills: { $size: 4 }
+})
+$push
+Adds an element to an array.
+db.students.updateOne(
+    { name: "Rahul" },
+    { $push: { skills: "Node.js" } }
+)
+$addToSet
+Adds an element only if it doesn't already exist.
+db.students.updateOne(
+    { name: "Rahul" },
+    { $addToSet: { skills: "React" } }
+)
+$pop
+Removes the last element from an array.
+db.students.updateOne(
+    { name: "Rahul" },
+    { $pop: { skills: 1 } }
+)
+- 1 = Remove last element.
+- -1 = Remove first element.
+$pull
+Removes matching elements from an array.
+db.students.updateOne(
+    { name: "Rahul" },
+    { $pull: { skills: "HTML" } }
+)
+11. Embedded Documents
+An embedded document means storing one object inside another document.
+
+Example:
+{
+    name: "Rahul",
+    age: 22,
+    address: {
+        city: "Kochi",
+        state: "Kerala",
+        pincode: 682001
+    }
+}
+To find a student based on city:
+db.students.find({
+    "address.city": "Kochi"
+})
+This is called dot notation.
+
+To update the city:
+db.students.updateOne(
+    { name: "Rahul" },
+    { $set: { "address.city": "Ernakulam" } }
+)
+12. MongoDB Aggregation
+Important for MERN interviews
+Aggregation is used to process documents and perform calculations.
+
+It works using an aggregation pipeline.
+
+The pipeline consists of multiple stages. Each stage processes documents and passes the result to the next stage.
+
+Syntax:
+db.collection.aggregate([
+    { stage1 },
+    { stage2 },
+    { stage3 }
+])
+Important Aggregation Stages
+Stage	Purpose
+$match	Filters documents
+$project	Selects or transforms fields
+$group	Groups documents
+$sort	Sorts documents
+$limit	Limits results
+$skip	Skips documents
+$unwind	Deconstructs arrays
+$lookup	Joins collections
+$count	Counts documents
+$addFields	Adds new fields
+12.1 $match
+Filters documents.
+db.students.aggregate([
+    {
+        $match: {
+            age: { $gt: 20 }
+        }
+    }
+])
+Similar to find() filtering.
+12.2 $project
+Selects required fields.
+db.students.aggregate([
+    {
+        $project: {
+            name: 1,
+            age: 1,
+            _id: 0
+        }
+    }
+])
+12.3 $group
+Groups documents based on a field.
+
+Example: Group students by course.
+db.students.aggregate([
+    {
+        $group: {
+            _id: "$course",
+            totalStudents: {
+                $sum: 1
+            }
+        }
+    }
+])
+Explanation:
+- _id: "$course" = Group based on course.
+- $sum: 1 = Count each document.
+- totalStudents = Output field.
+Important Accumulators
+Accumulator	Purpose
+$sum	Calculates sum
+$avg	Calculates average
+$min	Finds minimum
+$max	Finds maximum
+$first	Gets first value
+$last	Gets last value
+$push	Collects values into array
+$addToSet	Collects unique values
+Example:
+db.students.aggregate([
+    {
+        $group: {
+            _id: "$course",
+            totalAge: { $sum: "$age" },
+            averageAge: { $avg: "$age" },
+            maximumAge: { $max: "$age" },
+            minimumAge: { $min: "$age" }
+        }
+    }
+])
+12.4 $sort
+db.students.aggregate([
+    {
+        $sort: {
+            age: -1
+        }
+    }
+])
+12.5 $limit
+db.students.aggregate([
+    {
+        $limit: 5
+    }
+])
+12.6 $skip
+db.students.aggregate([
+    {
+        $skip: 5
+    }
+])
+12.7 $unwind
+$unwind converts array elements into separate documents.
+
+Original document:
+{
+    name: "Rahul",
+    skills: ["HTML", "CSS", "React"]
+}
+Query:
+db.students.aggregate([
+    {
+        $unwind: "$skills"
+    }
+])
+Output conceptually:
+{ name: "Rahul", skills: "HTML" }
+{ name: "Rahul", skills: "CSS" }
+{ name: "Rahul", skills: "React" }
+12.8 $lookup
+Very important
+$lookup is used to perform a left outer join between two collections.
+
+Example:
+
+We have two collections.
+
+students collection
+[
+    {
+        _id: 1,
+        name: "Rahul",
+        courseId: 101
+    },
+    {
+        _id: 2,
+        name: "Arjun",
+        courseId: 102
+    }
+]
+courses collection
+[
+    {
+        _id: 101,
+        courseName: "MERN"
+    },
+    {
+        _id: 102,
+        courseName: "Python"
+    }
+]
+Now we want to combine student details with course details.
+db.students.aggregate([
+    {
+        $lookup: {
+            from: "courses",
+            localField: "courseId",
+            foreignField: "_id",
+            as: "courseDetails"
+        }
+    }
+])
+Explanation:
+Property	Meaning
+from	Collection to join
+localField	Field in current collection
+foreignField	Matching field in other collection
+as	Name of the output array
+Output conceptually:
+{
+    _id: 1,
+    name: "Rahul",
+    courseId: 101,
+    courseDetails: [
+        {
+            _id: 101,
+            courseName: "MERN"
+        }
+    ]
+}
+Remember: $lookup returns matching documents inside an array. If you want to convert that array into individual documents, use $unwind.
+db.students.aggregate([
+    {
+        $lookup: {
+            from: "courses",
+            localField: "courseId",
+            foreignField: "_id",
+            as: "courseDetails"
+        }
+    },
+    {
+        $unwind: "$courseDetails"
+    }
+])
+13. Indexing in MongoDB
+An index improves query performance by helping MongoDB find documents without scanning the entire collection.
+
+Without an index, MongoDB may perform a collection scan.
+Create index
+db.students.createIndex({
+    name: 1
+})
+Descending index
+db.students.createIndex({
+    age: -1
+})
+Check indexes
+db.students.getIndexes()
+Drop index
+db.students.dropIndex("name_1")
+Unique index
+Prevents duplicate values in an indexed field.
+db.students.createIndex(
+    { email: 1 },
+    { unique: true }
+)
+Compound index
+Creates an index using multiple fields.
+db.students.createIndex({
+    name: 1,
+    age: -1
+})
+Important: Indexes improve read performance but require additional storage and can slow down writes because indexes also need updating.
+14. Relationships in MongoDB
+MongoDB supports two main ways to represent relationships.
+1. Embedded Relationship
+Stores related data inside the same document.
+{
+    name: "Rahul",
+    address: {
+        city: "Kochi",
+        state: "Kerala"
+    }
+}
+Advantages:
+- Easy to retrieve related information.
+- No need for $lookup in many queries.
+- Useful for closely related data.
+2. Referenced Relationship
+Stores the ID of another document.
+
+Students:
+{
+    name: "Rahul",
+    courseId: ObjectId("674a12345678901234567890")
+}
+Courses:
+{
+    _id: ObjectId("674a12345678901234567890"),
+    courseName: "MERN"
+}
+Advantages:
+- Avoids duplicating large amounts of data.
+- Useful when data is shared between many documents.
+- Can be combined using $lookup.
+15. MongoDB Schema Validation
+MongoDB is schema-flexible, but you can enforce a structure using schema validation.
+
+Example:
+db.createCollection("employees", {
+    validator: {
+        $jsonSchema: {
+            bsonType: "object",
+            required: ["name", "age"],
+            properties: {
+                name: {
+                    bsonType: "string"
+                },
+                age: {
+                    bsonType: "int",
+                    minimum: 18
+                }
+            }
+        }
+    }
+})
+Here:
+- required = Mandatory fields.
+- bsonType = Expected data type.
+- minimum = Minimum permitted age.
+16. MongoDB and Node.js Connection
+This is especially important for MERN Stack development.
+
+To connect MongoDB with Node.js, we commonly use Mongoose.
+Install packages
+npm install mongoose dotenv
+Project structure
+project/
+│
+├── server.js
+├── connection.js
+├── .env
+│
+├── models/
+│   └── studentModel.js
+│
+└── routes/
+    └── studentRoutes.js
+Step 1: Create .env file
+DATABASE=mongodb+srv://username:password@cluster.mongodb.net/studentDB
+Replace the username and password with your actual MongoDB Atlas credentials.
+
+Never upload your .env file or database credentials to GitHub.
+Step 2: Create connection.js
+const mongoose = require('mongoose');
+
+mongoose.connect(process.env.DATABASE)
+.then(() => {
+    console.log("MongoDB connected successfully");
+})
+.catch((error) => {
+    console.log(error);
+});
+Step 3: Import connection in server.js
+require('dotenv').config();
+
+const express = require('express');
+
+const app = express();
+
+require('./connection');
+
+app.use(express.json());
+
+app.listen(4000, () => {
+    console.log("Server running on port 4000");
+});
+Important: dotenv.config() should run before importing the connection file so that process.env.DATABASE is available.
+
+For production applications, it is better to wait for the database connection before starting the server.
+17. Mongoose
+What is Mongoose?
+
+Mongoose is an ODM (Object Data Modeling) library for MongoDB and Node.js.
+
+It helps us:
+- Define schemas.
+- Create models.
+- Validate data.
+- Perform CRUD operations.
+- Manage relationships using references.
+Schema
+A schema defines the structure of documents.
+
+Example:
+const mongoose = require('mongoose');
+
+const studentSchema = new mongoose.Schema({
+    name: {
+        type: String,
+        required: true
+    },
+
+    age: {
+        type: Number,
+        required: true
+    },
+
+    course: {
+        type: String
+    }
+});
+Model
+A model is created using a schema.
+const Student = mongoose.model(
+    "Student",
+    studentSchema
+);
+The model is used to interact with the MongoDB collection.
+
+Complete example:
+const mongoose = require('mongoose');
+
+const studentSchema = new mongoose.Schema({
+    name: {
+        type: String,
+        required: true
+    },
+
+    age: {
+        type: Number,
+        required: true
+    },
+
+    course: {
+        type: String
+    }
+});
+
+const Student = mongoose.model("Student", studentSchema);
+
+module.exports = Student;
+18. Mongoose CRUD Operations
+Create
+const student = new Student({
+    name: "Rahul",
+    age: 22,
+    course:
