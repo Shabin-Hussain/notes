@@ -1226,3 +1226,137 @@ Customer Support
 Manage Cookies
 Your Priv
 
+
+Atlas Release Notes
+
+
+Search & Vector Search Release Notes
+
+
+Management
+
+Client Libraries
+
+Tools
+
+Atlas Architecture Center
+
+
+
+MongoDB logo
+
+English
+© 2026 MongoDB, Inc.
+About
+
+Careers
+Investor Relations
+Legal
+Privacy Policy
+GitHub
+Security Information
+Trust Center
+Follow Us
+Support
+
+Contact Us
+Customer Portal
+Atlas Status
+Product Updates
+Customer Support
+Manage Cookies
+Your Priv
+
+
+
+
+Time Series
+
+
+Change Streams
+
+
+Transactions
+
+
+Data Federation
+
+
+In-Use Encryption
+
+
+Development Checklist
+
+Replication
+
+
+Sharding
+
+
+Performance
+
+
+Charts
+
+Reference
+
+
+Support
+
+
+Build AI Applications
+
+AI Model APIs
+
+AI Integrations
+
+
+AI Agents
+
+Streaming Data
+
+Atlas Stream Processing
+
+
+Atlas Triggers
+
+
+Release Notes
+
+Server Release Notes
+
+
+Atlas Release Notes
+
+
+Search & Vector Search Release Notes
+
+
+Management
+
+Client Libraries
+
+Tools
+
+Atlas Architecture Center
+
+
+
+MongoDB logo
+
+English
+© 2026 MongoDB, Inc.
+About
+
+Careers
+Investor Relations
+Legal
+Privacy Policy
+GitHub
+Security Information
+Trust Center
+Follow Us
+Support
+
+Contact Us
+
